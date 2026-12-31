@@ -2409,6 +2409,7 @@ for _, part in ipairs(H.live({ "core/registry_test", "core/base_test", "core/vig
 	"net/order_ahead_2921_test", -- 2.9.21: an order number far ahead of the clock is ignored
 	"net/channel_back_2911_test", -- 2.9.11: the way back to the walk's first name, by the driver's own echo alone
 	"net/both_names_2911_test", -- 2.9.11: a driver is heard on both names of the walk, and passes on whom they hear on the other one
+	"net/zone_town_arrival_1310_test", -- #1310: a ride booked to a zone arrives in its town
 	"net/flight_places_old_peer_test", -- 2.7.0: an older rider's filtered list question is answered; new-town flight prices stay with 2.7.0
 	"net/beacon_ruleset_test", -- 2.7.2: D field 29 ruleset + second-hand ruleset filtering
 	"net/glow_wire_test", "drive/glow_count_test", "drive/rank_seal_296_test", "drive/glow_clock_test", "core/stats_test", -- 2.9.0 GLOW UP (part A): the wire, the count, the clocks, the medals

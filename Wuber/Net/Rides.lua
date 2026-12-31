@@ -955,7 +955,11 @@ function W.CheckArrival()
 	if not W.RideActive() then return end
 	local rank = RANK[r.state] or 0
 	if rank < RANK.ingroup or rank >= RANK.arrived then return end
-	if not W.HereIs(r.dest) then return end
+	if not W.HereIs(r.dest) then
+		-- (#1310) a ride booked to a zone lands in that zone's town: arrived too, but only by an accepted summon
+		local _, at = W.DestHere()
+		if not (r.summonAccepted and at and at.zone and W.SamePlace(at.zone, r.dest)) then return end
+	end
 	if landedThere(r) then arrive(r) end
 end
 
